@@ -1,0 +1,77 @@
+/* New sections reuse the current visual identity. */
+.site-nav { container: portfolio-nav / inline-size; }
+@container portfolio-nav (max-width: 1100px) {
+  .site-nav .desktop-nav, .site-nav .nav-cta { display: none; }
+  .site-nav .menu-toggle { display: flex; }
+}
+.portfolio-section-band { background: var(--surface); border-block: 1px solid var(--line); }
+.portfolio-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.portfolio-section-band .portfolio-card { background: var(--bg); }
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  padding: clamp(16px, 2.5vw, 32px);
+}
+.project-cover { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
+.project-cover img { display: block; width: 100%; height: auto; }
+.portfolio-card-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.project-card .portfolio-card-body { padding: 0; }
+.certificate-card { display: flex; flex-direction: column; }
+.portfolio-card h3 { font-size: 22px; line-height: 1.35; letter-spacing: -.02em; }
+.project-card h3 { font-size: clamp(24px, 3vw, 36px); }
+.portfolio-card p { color: var(--muted); font-size: 16px; }
+.portfolio-card .eyebrow { font-size: 12px; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.tag-list li { color: var(--muted); background: var(--surface-raised); border-radius: 4px; padding: 4px 8px; font-size: 12px; }
+.portfolio-card-links { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid var(--line); padding-top: 4px; }
+.portfolio-card-links a, .text-action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--accent); }
+.portfolio-card-links a:hover, .text-action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.certificate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.certificate-cover { display: block; aspect-ratio: 64 / 45; background: var(--surface-raised); border-bottom: 1px solid var(--line); }
+.certificate-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.certificate-cover:focus-visible { outline-offset: -4px; }
+.certificate-meta { font-size: 14px !important; }
+.certificate-card .text-action { margin-top: auto; }
+.personal-section { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); align-items: center; gap: 48px; }
+.personal-section-copy h2 { margin-block: 12px 24px; }
+.personal-section-copy > p:not(.eyebrow) { color: var(--muted); font-size: 16px; max-width: 520px; }
+.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.about-card { padding: 24px; }
+.about-card > svg { color: var(--accent); margin-bottom: 16px; }
+.about-card h3 { font-size: 18px; margin-bottom: 12px; }
+.about-card p { font-size: 14px; }
+.contact-content { min-width: 0; }
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.contact-card { display: flex; align-items: flex-start; gap: 12px; padding: 20px 16px; min-width: 0; }
+.contact-card > svg { color: var(--muted); margin-top: 4px; }
+.contact-card > span:not(.sr-only) { min-width: 0; }
+.contact-card strong { display: block; font-size: 14px; font-weight: 500; }
+.contact-value { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; margin-top: 4px; }
+a.contact-card { transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+a.contact-card:hover, a.contact-card:focus-visible { border-color: var(--muted); background: var(--surface-raised); }
+.contact-note { color: var(--muted); font-size: 14px; margin-top: 24px; }
+@media (max-width: 1200px) {
+  .personal-section { grid-template-columns: 1fr; gap: 32px; }
+  .personal-section-copy > p:not(.eyebrow) { max-width: 720px; }
+}
+@media (max-width: 1100px) {
+  .site-nav .desktop-nav { display: none; }
+  .site-nav .menu-toggle { display: flex; }
+}
+@media (min-width: 1101px) {
+  .site-nav .desktop-nav { gap: 16px; }
+  .site-nav .desktop-nav a { white-space: nowrap; }
+}
+@media (max-width: 900px) {
+  .project-card { grid-template-columns: 1fr; }
+  .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .certificate-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .portfolio-card-body, .about-card { padding: 20px; }
+  .contact-card { align-items: center; padding: 16px 20px; }
+  .contact-value { font-size: 14px; }
+  .personal-section { gap: 24px; }
+}

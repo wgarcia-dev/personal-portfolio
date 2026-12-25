@@ -1,0 +1,12 @@
+/* A brief opening, kept non-interactive and disabled for reduced motion. */
+.opening-light { position: fixed; inset: 0; z-index: 40; pointer-events: none; background: #070907; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .opening-light { animation: lights-on 450ms var(--ease) both; }
+  .workspace-card .terminal-code { animation: terminal-float 4s ease-in-out; }
+  @keyframes lights-on { from { opacity: .8; } to { opacity: 0; visibility: hidden; } }
+  @keyframes terminal-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .opening-light { display: none; } }
