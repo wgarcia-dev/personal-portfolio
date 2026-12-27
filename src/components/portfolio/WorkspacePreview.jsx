@@ -1,11 +1,12 @@
 ﻿import { profile } from "@data/profile";
+import portrait from "@assets/profile/william-garcia.png";
 
 export function WorkspacePreview() {
   return (
     <aside className="workspace-card" aria-label="Perfil de William García" data-intro>
       <img
         className="hero-portrait"
-        src={`${import.meta.env.BASE_URL}Gemini_Generated_Image.png`}
+        src={portrait}
         alt={`Retrato de ${profile.name}`}
         width="1200"
         height="896"

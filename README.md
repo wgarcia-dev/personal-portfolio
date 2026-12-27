@@ -1,6 +1,6 @@
 # Portfolio de William García
 
-Portfolio personal de ingeniería de software con el proyecto Mystic Learn, certificados de formación y enlaces de contacto. Desarrollado con React, Vite, Tailwind CSS y GSAP.
+Portfolio personal de ingeniería de software con los proyectos Mystic Learn y SkyGames, certificados de formación y enlaces de contacto. Desarrollado con React, Vite, Tailwind CSS y GSAP.
 
 ## Desarrollo local
 
